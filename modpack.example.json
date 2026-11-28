@@ -1,0 +1,7 @@
+{
+  "name": "우리 친구들 모드팩",
+  "version": 1,
+  "mods": [
+    { "workshopId": "2392709985", "modIds": ["tsarslib"], "name": "Tsar's Common Library (예시)" }
+  ]
+}
