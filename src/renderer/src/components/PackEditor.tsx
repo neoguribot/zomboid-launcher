@@ -44,6 +44,28 @@ export default function PackEditor({ initial, onUse, onMessage }: Props): React.
     }
   }
 
+  const addFromFolder = async (): Promise<void> => {
+    setBusy(true)
+    try {
+      const r = await window.api.scanFolder()
+      if (!r) return
+      const have = new Set(pack.mods.map((m) => m.workshopId))
+      const fresh = r.items.filter((i) => !have.has(i.workshopId))
+      setPack((p) => ({
+        ...p,
+        mods: [...p.mods, ...fresh.map((i) => ({ workshopId: i.workshopId, name: i.name, modIds: i.modIds }))]
+      }))
+      const parts = [`${fresh.length}개 추가`]
+      if (r.items.length - fresh.length) parts.push(`${r.items.length - fresh.length}개는 이미 있어 건너뜀`)
+      if (r.skipped.length) parts.push(`${r.skipped.length}개 폴더는 숫자 이름이 아니라 워크숍 ID를 알 수 없어 제외`)
+      onMessage(parts.join(' · '))
+    } catch (e) {
+      fail(e)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const move = (i: number, d: number): void =>
     setPack((p) => {
       const mods = [...p.mods]
@@ -77,6 +99,7 @@ export default function PackEditor({ initial, onUse, onMessage }: Props): React.
           placeholder="워크숍 URL 또는 ID 붙여넣기"
         />
         <button disabled={!input || busy} onClick={add}>{busy ? '확인 중...' : '추가'}</button>
+        <button disabled={busy} onClick={addFromFolder}>폴더에서 추가</button>
       </div>
 
       <ul className="mods editor">

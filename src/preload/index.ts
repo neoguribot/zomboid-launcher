@@ -11,6 +11,7 @@ const api = {
   usePack: (p: object) => invoke('pack:use', p),
   openPackFile: () => invoke('pack:openFile'),
   savePackFile: (p: object) => invoke('pack:saveFile', p),
+  scanFolder: () => invoke('workshop:scanFolder'),
   workshopInfo: (input: string) => invoke('workshop:info', input),
   packStatus: () => invoke('pack:status'),
   openWorkshop: (id: string) => invoke('workshop:open', id),

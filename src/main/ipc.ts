@@ -2,10 +2,10 @@ import { app, clipboard, dialog, ipcMain, shell } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'fs'
 import { join } from 'path'
 import { spawn } from 'child_process'
-import type { ModPack, ModStatus } from '../shared/types'
+import type { FolderScanResult, ModPack, ModStatus } from '../shared/types'
 import { PZ_APP_ID, detectPaths, isWorkshopInstalled } from './pz'
 import { fetchModPack, validateModPack } from './modpack'
-import { getWorkshopInfo } from './workshopInfo'
+import { getWorkshopInfo, scanWorkshopFolder } from './workshopInfo'
 import { applyModPackToServer, listServerConfigs } from './serverIni'
 
 interface Settings {
@@ -60,6 +60,16 @@ export function registerIpc(): void {
     if (r.canceled || !r.filePath) return null
     writeFileSync(r.filePath, JSON.stringify(pack, null, 2), 'utf8')
     return r.filePath
+  })
+
+  ipcMain.handle('workshop:scanFolder', async (): Promise<FolderScanResult | null> => {
+    const r = await dialog.showOpenDialog({
+      title: '워크숍 모드 폴더 선택 (숫자 폴더 또는 108600 폴더)',
+      defaultPath: detectPaths().workshopDir ?? undefined,
+      properties: ['openDirectory']
+    })
+    if (r.canceled) return null
+    return scanWorkshopFolder(r.filePaths[0])
   })
 
   ipcMain.handle('workshop:info', (_e, input: string) => getWorkshopInfo(detectPaths(), input))

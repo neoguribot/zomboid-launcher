@@ -1,5 +1,5 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
-import type { ModPack, ModStatus, PzPaths, ServerIniResult, WorkshopInfo } from '../shared/types'
+import type { ModPack, ModStatus, PzPaths, ServerIniResult, WorkshopInfo, FolderScanResult } from '../shared/types'
 
 interface Settings {
   modPackUrl: string
@@ -19,6 +19,7 @@ declare global {
       usePack(p: ModPack): Promise<ModPack>
       openPackFile(): Promise<ModPack | null>
       savePackFile(p: ModPack): Promise<string | null>
+      scanFolder(): Promise<FolderScanResult | null>
       workshopInfo(input: string): Promise<WorkshopInfo>
       packStatus(): Promise<ModStatus[]>
       openWorkshop(id: string): Promise<void>

@@ -40,3 +40,9 @@ export interface WorkshopInfo {
   /** false 면 사용자가 직접 Mod ID 를 입력해야 함 */
   modIdsFound: boolean
 }
+
+export interface FolderScanResult {
+  items: WorkshopInfo[]
+  /** 폴더 이름이 숫자가 아니라 워크숍 ID를 알 수 없어 건너뛴 폴더 */
+  skipped: string[]
+}
