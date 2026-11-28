@@ -1,4 +1,4 @@
-appId: com.electron.app
+appId: com.friends.zomboidlauncher
 productName: zomboid-launcher
 directories:
   buildResources: build
@@ -13,6 +13,9 @@ asarUnpack:
   - resources/**
 win:
   executableName: zomboid-launcher
+  target:
+    - target: nsis
+      arch: [x64]
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
@@ -39,5 +42,7 @@ appImage:
   artifactName: ${name}-${version}.${ext}
 npmRebuild: false
 publish:
-  provider: generic
-  url: https://example.com/auto-updates
+  provider: github
+  owner: neoguribot
+  repo: zomboid-launcher
+  releaseType: release

@@ -3,6 +3,7 @@ import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { registerIpc } from './ipc'
+import { autoUpdater } from 'electron-updater'
 
 function createWindow(): void {
   // Create the browser window.
@@ -51,6 +52,11 @@ app.whenReady().then(() => {
   })
 
   registerIpc()
+
+  // 설치된(패키징된) 앱에서만 GitHub Releases 로 자동 업데이트 확인
+  if (app.isPackaged) {
+    autoUpdater.checkForUpdatesAndNotify().catch((e) => console.error('업데이트 확인 실패', e))
+  }
 
   createWindow()
 
